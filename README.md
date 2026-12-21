@@ -16,8 +16,6 @@
 
 ---
 
-**Note:** Each C++ program is standalone. Practical numbering follows the supplied PDF (1–6 and 9). The missing end of Practical 5 and beginning of Practical 6(c) have been reconstructed. Newline escapes and the Quick Sort partition stopping condition have been normalized.
-
 
 ## 1. Stack Using Array
 
