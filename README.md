@@ -25,6 +25,36 @@
 
 **Note:** Supports push, pop and display. Maximum capacity: 5.
 
+### Algorithm (Pseudocode)
+
+```text
+Algorithm STACK
+1. START
+2. Initialize TOP = -1
+3. Repeat the following operations:
+   a. If PUSH is selected:
+      i. If TOP = MAX - 1
+         Print "Stack Overflow"
+      ii. Else
+         Read ITEM
+         TOP = TOP + 1
+         STACK[TOP] = ITEM
+   b. If POP is selected:
+      i. If TOP = -1
+         Print "Stack Underflow"
+      ii. Else
+         Print STACK[TOP]
+         TOP = TOP - 1
+   c. If DISPLAY is selected:
+      i. If TOP = -1
+         Print "Stack is Empty"
+      ii. Else
+         Display elements from TOP to 0
+4. STOP
+```
+
+### C++ Program
+
 ```cpp
 #include <iostream>
 using namespace std;
@@ -108,6 +138,38 @@ int main()
 
 **Note:** Linear queue with capacity 5. Deleted positions are not reused.
 
+### Algorithm (Pseudocode)
+
+```text
+Algorithm QUEUE
+1. START
+2. Initialize FRONT = -1 and REAR = -1
+3. Repeat the following operations:
+   a. If ENQUEUE is selected:
+      i. If REAR = MAX - 1
+         Print "Queue Overflow"
+      ii. Else
+         Read ITEM
+         If FRONT = -1
+            FRONT = 0
+         REAR = REAR + 1
+         QUEUE[REAR] = ITEM
+   b. If DEQUEUE is selected:
+      i. If FRONT = -1 OR FRONT > REAR
+         Print "Queue Underflow"
+      ii. Else
+         Print QUEUE[FRONT]
+         FRONT = FRONT + 1
+   c. If DISPLAY is selected:
+      i. If FRONT = -1 OR FRONT > REAR
+         Print "Queue is Empty"
+      ii. Else
+         Display elements from FRONT to REAR
+4. STOP
+```
+
+### C++ Program
+
 ```cpp
 #include <iostream>
 using namespace std;
@@ -188,6 +250,28 @@ int main()
 
 **Note:** Works on sorted or unsorted arrays (up to 100 elements).
 
+### Algorithm (Pseudocode)
+
+```text
+Algorithm LINEAR_SEARCH
+1. START
+2. Read N
+3. Read array A of N elements
+4. Read KEY
+5. Set FLAG = 0
+6. FOR I = 0 to N-1
+      If A[I] = KEY
+          Print "Element Found"
+          Print position I+1
+          FLAG = 1
+          BREAK
+7. If FLAG = 0
+      Print "Element Not Found"
+8. STOP
+```
+
+### C++ Program
+
 ```cpp
 #include <iostream>
 using namespace std;
@@ -230,6 +314,35 @@ int main()
 <a id="3b-binary-search"></a>
 
 **Note:** Enter elements in ascending order (up to 100 elements).
+
+### Algorithm (Pseudocode)
+
+```text
+Algorithm BINARY_SEARCH
+1. START
+2. Read N
+3. Read sorted array A
+4. Read KEY
+5. Set LOW = 0
+6. Set HIGH = N - 1
+7. Set FLAG = 0
+8. WHILE LOW <= HIGH
+      MID = (LOW + HIGH) / 2
+      If A[MID] = KEY
+          Print "Element Found"
+          Print position MID+1
+          FLAG = 1
+          BREAK
+      Else If KEY < A[MID]
+          HIGH = MID - 1
+      Else
+          LOW = MID + 1
+9. If FLAG = 0
+      Print "Element Not Found"
+10. STOP
+```
+
+### C++ Program
 
 ```cpp
 #include <iostream>
@@ -283,6 +396,42 @@ int main()
 <a id="4-singly-linked-list"></a>
 
 **Note:** Inserts at the end and deletes the first node.
+
+### Algorithm (Pseudocode)
+
+```text
+Algorithm SINGLY_LINKED_LIST
+1. START
+2. Initialize HEAD = NULL
+3. Repeat the following operations:
+   a. If INSERT is selected:
+      i. Create a new node
+      ii. Read DATA
+      iii. Set NEW->DATA = DATA
+      iv. Set NEW->NEXT = NULL
+      v. If HEAD = NULL
+            HEAD = NEW
+         Else
+            Set TEMP = HEAD
+            WHILE TEMP->NEXT != NULL
+                TEMP = TEMP->NEXT
+            Set TEMP->NEXT = NEW
+   b. If DELETE is selected:
+      i. If HEAD = NULL
+            Print "List is Empty"
+      ii. Else
+            TEMP = HEAD
+            HEAD = HEAD->NEXT
+            Delete TEMP
+   c. If DISPLAY is selected:
+      i. Set TEMP = HEAD
+      ii. WHILE TEMP != NULL
+            Print TEMP->DATA
+            TEMP = TEMP->NEXT
+4. STOP
+```
+
+### C++ Program
 
 ```cpp
 #include <iostream>
@@ -380,6 +529,42 @@ int main()
 
 **Note:** Enqueue at the rear and dequeue from the front.
 
+### Algorithm (Pseudocode)
+
+```text
+Algorithm QUEUE_USING_LINKED_LIST
+1. START
+2. Initialize FRONT = NULL and REAR = NULL
+3. Repeat the following operations:
+   a. If ENQUEUE is selected:
+
+      i. Create a new node
+      ii. Read DATA
+      iii. Set NEW->NEXT = NULL
+      iv. If FRONT = NULL
+            FRONT = REAR = NEW
+         Else
+            REAR->NEXT = NEW
+            REAR = NEW
+   b. If DEQUEUE is selected:
+      i. If FRONT = NULL
+            Print "Queue Underflow"
+      ii. Else
+            TEMP = FRONT
+            FRONT = FRONT->NEXT
+            If FRONT = NULL
+               REAR = NULL
+            Delete TEMP
+   c. If DISPLAY is selected:
+      i. Set TEMP = FRONT
+      ii. WHILE TEMP != NULL
+            Print TEMP->DATA
+            TEMP = TEMP->NEXT
+4. STOP
+```
+
+### C++ Program
+
 ```cpp
 #include <iostream>
 using namespace std;
@@ -475,6 +660,56 @@ int main()
 
 **Note:** Uses the first element as pivot. Maximum 100 elements.
 
+### Algorithm (Pseudocode)
+
+**Note:** Pseudocode adjusted to match the existing C++ implementation.
+
+```text
+Algorithm QUICK SORT (P, Q)
+  QUICKSORT(P, Q)
+  {
+      if (P < Q) then
+      {
+          J := PARTITION(A, P, Q+1);
+          QUICKSORT(P, J-1);
+          QUICKSORT(J+1, Q);
+      }
+  }
+
+  PARTITION(A, M, P)
+  {
+      V := A[M]; I := M; J := P;
+
+       repeat
+       {
+           repeat
+               I := I+1;
+           until (I >= P or A[I] > V);
+
+            repeat
+                J := J-1;
+            until (A[J] <= V);
+
+            if (I < J) then
+                INTERCHANGE(A, I, J);
+
+       } until (I >= J);
+
+       A[M] := A[J];
+       A[J] := V;
+       return J;
+  }
+
+  INTERCHANGE(A, I, J)
+  {
+      P := A[I];
+      A[I] := A[J];
+      A[J] := P;
+  }
+```
+
+### C++ Program
+
 ```cpp
 #include <iostream>
 using namespace std;
@@ -552,6 +787,65 @@ int main()
 
 **Note:** Maximum 100 elements.
 
+### Algorithm (Pseudocode)
+
+**Note:** Pseudocode adjusted to match the existing C++ implementation.
+
+```text
+Algorithm MERGE SORT (LOW, HIGH)
+  MERGESORT(LOW, HIGH)
+  {
+      if (LOW < HIGH) then
+      {
+          MID := [(LOW + HIGH) / 2];
+          MERGESORT(LOW, MID);
+          MERGESORT(MID+1, HIGH);
+          MERGE(LOW, MID, HIGH);
+      }
+  }
+
+  MERGE(LOW, MID, HIGH)
+  {
+      K := LOW;
+      I := LOW;
+      J := MID+1;
+
+       while ((I <= MID) and (J <= HIGH)) do
+       {
+           if (A[I] <= A[J]) then
+           {
+                B[K] := A[I];
+                K := K+1;
+                I := I+1;
+           }
+           else
+           {
+                B[K] := A[J];
+                K := K+1;
+                J := J+1;
+           }
+       }
+
+       if (I > MID) then
+            for X := J to HIGH do
+            {
+                B[K] := A[X];
+                K := K+1;
+            }
+       else
+            for X := I to MID do
+            {
+                B[K] := A[X];
+                K := K+1;
+            }
+
+       for K := LOW to HIGH do
+           A[K] := B[K];
+  }
+```
+
+### C++ Program
+
 ```cpp
 #include <iostream>
 using namespace std;
@@ -626,6 +920,26 @@ int main()
 
 **Note:** Maximum 100 elements.
 
+### Algorithm (Pseudocode)
+
+**Note:** Algorithm reconstructed from the existing C++ program because the PDF omits this portion.
+
+```text
+Algorithm SELECTION_SORT
+1. START
+2. Read N and array A of N elements
+3. FOR I = 0 to N-2
+      MIN = I
+      FOR J = I+1 to N-1
+          If A[J] < A[MIN]
+              MIN = J
+      Swap A[I] and A[MIN]
+4. Display sorted array A
+5. STOP
+```
+
+### C++ Program
+
 ```cpp
 #include <iostream>
 #include <algorithm>
@@ -664,6 +978,36 @@ int main()
 <a id="9a-tree-traversal"></a>
 
 **Note:** Inorder, preorder and postorder traversal of a fixed binary tree.
+
+### Algorithm (Pseudocode)
+
+```text
+1. Inorder Traversal
+  Algorithm INORDER(ROOT)
+  1. If ROOT != NULL
+        INORDER(ROOT->LEFT)
+        Print ROOT->DATA
+        INORDER(ROOT->RIGHT)
+  2. STOP
+
+2. Preorder Traversal
+  Algorithm PREORDER(ROOT)
+  1. If ROOT != NULL
+        Print ROOT->DATA
+        PREORDER(ROOT->LEFT)
+        PREORDER(ROOT->RIGHT)
+  2. STOP
+
+3. Postorder Traversal
+  Algorithm POSTORDER(ROOT)
+  1. If ROOT != NULL
+        POSTORDER(ROOT->LEFT)
+        POSTORDER(ROOT->RIGHT)
+        Print ROOT->DATA
+  2. STOP
+```
+
+### C++ Program
 
 ```cpp
 #include <iostream>
@@ -751,6 +1095,39 @@ Postorder: 4 5 2 1 3
 <a id="9b-graph-traversal-bfs-and-dfs"></a>
 
 **Note:** Enter a 0/1 adjacency matrix for up to 10 vertices. Vertices are numbered from 0.
+
+### Algorithm (Pseudocode)
+
+```text
+1. Breadth First Search (BFS) – Algorithm
+  Algorithm BFS(G, START)
+  1. START
+  2. Initialize all vertices as unvisited.
+  3. Create an empty QUEUE.
+  4. Mark START as visited.
+  5. Insert START into QUEUE.
+  6. WHILE QUEUE is not empty:
+        V = Delete from QUEUE
+        Print V
+        FOR each adjacent vertex U of V:
+           If U is not visited:
+              Mark U as visited
+              Insert U into QUEUE
+  7. STOP
+
+2. Depth First Search (DFS) – Algorithm
+  Algorithm DFS(G, V)
+  1. START
+
+  2. Mark V as visited.
+  3. Print V.
+  4. FOR each adjacent vertex U of V:
+        If U is not visited:
+           DFS(G, U)
+  5. STOP
+```
+
+### C++ Program
 
 ```cpp
 #include <iostream>
